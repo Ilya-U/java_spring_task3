@@ -8,6 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import ru.iliya.hotelbackoffice.controller.HotelApiController;
 
 import java.util.LinkedHashMap;
@@ -50,6 +51,17 @@ public class ApiExceptionHandler {
                 "Тело запроса должно содержать корректный JSON"
         );
         detail.setTitle("Некорректный JSON");
+        return detail;
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ProblemDetail handleTypeMismatch(MethodArgumentTypeMismatchException exception) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Неверный формат параметра '%s'".formatted(exception.getName())
+        );
+        detail.setTitle("Некорректный параметр запроса");
         return detail;
     }
 }
