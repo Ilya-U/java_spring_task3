@@ -1,0 +1,15 @@
+services:
+  database:
+    image: postgres:15
+    container_name: hotel-backoffice-postgres
+    environment:
+      POSTGRES_DB: hotel_backoffice
+      POSTGRES_USER: hotel_admin
+      POSTGRES_PASSWORD: hotel_admin
+    ports:
+      - "5433:5432"
+    volumes:
+      - hotel_backoffice_pgdata:/var/lib/postgresql/data
+
+volumes:
+  hotel_backoffice_pgdata:
