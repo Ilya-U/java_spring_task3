@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import ru.iliya.hotelbackoffice.dto.HotelRequest;
 import ru.iliya.hotelbackoffice.dto.HotelResponse;
@@ -26,6 +27,12 @@ public class HotelPageController {
     public String showHotelList(Model model) {
         fillListModel(model, new HotelRequest());
         return "hotels";
+    }
+
+    @GetMapping("/api/v1/hotel/{id}")
+    public String showHotelCard(@PathVariable Long id, Model model) {
+        model.addAttribute("hotel", HotelResponse.from(hotelService.findById(id)));
+        return "hotel";
     }
 
     @PostMapping("/api/v1/hotel")
